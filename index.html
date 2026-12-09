@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Belajar PPKn Kelas 10</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff4e50, #f9d423, #24c6dc, #514a9d);
+      background-size: 300% 300%;
+      animation: gradientBG 10s ease infinite;
+      padding: 20px;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Animasi transisi antar halaman */
+    .halaman {
+      width: 100%;
+      max-width: 450px;
+      display: none; /* Disembunyikan secara default */
+      flex-direction: column;
+      align-items: center;
+      animation: muncul 0.4s ease;
+    }
+
+    .halaman.aktif {
+      display: flex; /* Hanya halaman aktif yang tampil */
+    }
+
+    @keyframes muncul {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= HALAMAN BERANDA ================= */
+    .box-beranda {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      width: 100%;
+    }
+
+    .ilustrasi-beranda {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fee2e2, #fef3c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border: 4px solid white;
+    }
+
+    .box-beranda h1 {
+      color: #1e293b;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .box-beranda p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .menu-pilihan {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-menu:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn-menu:active { transform: scale(0.97); }
+    .btn-materi { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .btn-flashcard { background: linear-gradient(135deg, #10b981, #059669); }
+
+    /* ================= HALAMAN MATERI ================= */
+    .box-materi {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .header-halaman {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .header-halaman h2 {
+      font-size: 1.25rem;
+      color: #1e293b;
+    }
+
+    .btn-kembali {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .banner-materi {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background: #e2e8f0;
+    }
+
+    .item-materi {
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      border-left: 5px solid;
+    }
+
+    .item-materi h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .item-materi p {
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .m-merah { background: #fef2f2; border-color: #ef4444; }
+    .m-kuning { background: #fffbeb; border-color: #f59e0b; }
+    .m-hijau { background: #f0fdf4; border-color: #10b981; }
+    .m-biru { background: #eff6ff; border-color: #3b82f6; }
+    .m-ungu { background: #faf5ff; border-color: #a855f7; }
+
+    /* ================= HALAMAN FLASHCARD ================= */
+    .judul-fc {
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.25);
+      color: white;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 340px;
+      min-height: 290px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .card:active { transform: scale(0.96); }
+
+    .ikon-kartu {
+      font-size: 4rem;
+      margin-bottom: 12px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+    }
+
+    .label-sisi {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .teks-kartu {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #1e293b;
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .controls button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .controls button:active { transform: scale(0.95); }
+    .btn-prev { background: #f8fafc; color: #334155; }
+    .btn-next { background: #10b981; color: white; }
+    
+    .btn-home-fc {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. HALAMAN BERANDA ================= -->
+  <div id="halaman-beranda" class="halaman aktif">
+    <div class="box-beranda">
+      <div class="ilustrasi-beranda">🦅</div>
+      <h1>PPKn Kelas 10</h1>
+      <p>Selamat datang! Pilih menu di bawah ini untuk mulai mempelajari materi atau menguji pemahamanmu lewat kartu pintar.</p>
+      
+      <div class="menu-pilihan">
+        <button class="btn-menu btn-materi" onclick="bukaHalaman('halaman-materi')">
+          <span>📖</span> Baca Materi
+        </button>
+        <button class="btn-menu btn-flashcard" onclick="bukaHalaman('halaman-flashcard')">
+          <span>🃏</span> Mulai FlashCard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. HALAMAN MATERI ================= -->
+  <div id="halaman-materi" class="halaman">
+    <div class="box-materi">
+      <div class="header-halaman">
+        <h2>📖 Ringkasan Materi</h2>
+        <button class="btn-kembali" onclick="bukaHalaman('halaman-beranda')">🏠 Beranda</button>
+      </div>
+
+      <!-- Foto ilustrasi (bisa diganti link gambar lain jika mau) -->
+      <img 
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Indonesia.svg/640px-Flag_of_Indonesia.svg.png" 
+        alt="Bendera Merah Putih" 
+        class="banner-materi"
+      >
+
+      <div class="item-materi m-merah">
+        <h3>1. Lahirnya Istilah Pancasila</h3>
+        <p>Istilah <b>Pancasila</b> pertama kali disampaikan oleh <b>Ir. Soekarno</b> dalam pidatonya pada sidang BPUPKI tanggal <b>1 Juni 1945</b> sebagai dasar negara Indonesia merdeka.</p>
+      </div>
+
+      <div class="item-materi m-kuning">
+        <h3>2. Bentuk Negara Indonesia</h3>
+        <p>Berdasarkan <b>Pasal 1 Ayat (1) UUD NRI Tahun 1945</b>, Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik.</p>
+      </div>
+
+      <div class="item-materi m-hijau">
+        <h3>3. Semboyan Bangsa</h3>
+        <p>Pada pita yang dicengkeram oleh Burung Garuda Pancasila tertulis semboyan <b>"Bhinneka Tunggal Ika"</b> yang artinya <i>berbeda-beda tetapi tetap satu jua</i>.</p>
+      </div>
+
+      <div class="item-materi m-biru">
+        <h3>4. Mahkamah Konstitusi (MK)</h3>
+        <p><b>Mahkamah Konstitusi (MK)</b> adalah lembaga negara yang berwenang mengadili pada tingkat pertama dan terakhir untuk menguji undang-undang terhadap UUD 1945.</p>
+      </div>
+
+      <div class="item-materi m-ungu">
+        <h3>5. Unsur Berdirinya Negara</h3>
+        <p>Menurut <b>Konvensi Montevideo (1933)</b>, ada 3 unsur konstitutif (mutlak) berdirinya suatu negara, yaitu: <b>rakyat yang menetap</b>, <b>wilayah tertentu</b>, dan <b>pemerintah yang berdaulat</b>.</p>
+      </div>
+
+      <button class="btn-menu btn-flashcard" style="width: 100%; margin-top: 10px;" onclick="bukaHalaman('halaman-flashcard')">
+        <span>🃏</span> Latihan Soal di FlashCard ➡
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= 3. HALAMAN FLASHCARD ================= -->
+  <div id="halaman-flashcard" class="halaman">
+    <h1 class="judul-fc">🇮🇩 FlashCard PPKn Kelas 10</h1>
+    <div class="badge" id="nomor-kartu">Kartu 1 dari 5</div>
+
+    <div class="card" id="flashcard" onclick="balikKartu()">
+      <div class="ikon-kartu" id="ikon-kartu">🏛️</div>
+      <span class="label-sisi" id="label-sisi">PERTANYAAN</span>
+      <div class="teks-kartu" id="teks-kartu">Memuat...</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-prev" onclick="kartuSebelumnya()">⬅ Sebelumnya</button>
+      <button class="btn-next" onclick="kartuBerikutnya()">Selanjutnya ➡</button>
+    </div>
+
+    <button class="btn-home-fc" onclick="bukaHalaman('halaman-beranda')">🏠 Kembali ke Beranda</button>
+  </div>
+
+  <script>
+    // Fungsi untuk berpindah antar halaman (Beranda, Materi, Flashcard)
+    function bukaHalaman(idHalaman) {
+      // Sembunyikan semua halaman
+      const semuaHalaman = document.querySelectorAll('.halaman');
+      semuaHalaman.forEach(hal => hal.classList.remove('aktif'));
+
+      // Tampilkan halaman yang dipilih
+      document.getElementById(idHalaman).classList.add('aktif');
+    }
+
+    // Data Flashcard (sudah disesuaikan dengan materi)
+    const daftarKartu = [
+      {
+        tanya: "Siapakah tokoh yang pertama kali menyampaikan istilah 'Pancasila' pada sidang BPUPKI tanggal 1 Juni 1945?",
+        jawab: "Ir. Soekarno",
+        warna: "#fee2e2",
+        ikon: "🏛️"
+      },
+      {
+        tanya: "Pasal berapa dalam UUD 1945 yang mengatur tentang bentuk negara Indonesia sebagai negara kesatuan berbentuk republik?",
+        jawab: "Pasal 1 Ayat (1) UUD NRI Tahun 1945",
+        warna: "#fef3c7",
+        ikon: "📜"
+      },
+      {
+        tanya: "Apa semboyan bangsa Indonesia yang tertulis pada pita yang dicengkeram oleh Burung Garuda Pancasila?",
+        jawab: "Bhinneka Tunggal Ika (Berbeda-beda tetapi tetap satu jua)",
+        warna: "#dcfce7",
+        ikon: "🦅"
+      },
+      {
+        tanya: "Lembaga negara yang berwenang menguji undang-undang terhadap Undang-Undang Dasar 1945 adalah?",
+        jawab: "Mahkamah Konstitusi (MK)",
+        warna: "#dbeafe",
+        ikon: "⚖️"
+      },
+      {
+        tanya: "Sebutkan 3 unsur konstitutif (mutlak) berdirinya suatu negara menurut Konvensi Montevideo!",
+        jawab: "1. Rakyat yang menetap\n2. Wilayah tertentu\n3. Pemerintah yang berdaulat",
+        warna: "#f3e8ff",
+        ikon: "🗺️"
+      }
+    ];
+
+    let indeks = 0;
+    let tampilJawaban = false;
+
+    function perbaruiKartu() {
+      const kartu = daftarKartu[indeks];
+      const elemenKartu = document.getElementById("flashcard");
+      const elemenIkon = document.getElementById("ikon-kartu");
+      const elemenLabel = document.getElementById("label-sisi");
+      const elemenTeks = document.getElementById("teks-kartu");
+      const elemenNomor = document.getElementById("nomor-kartu");
+
+      elemenNomor.innerText = `Kartu ${indeks + 1} dari ${daftarKartu.length}`;
+      elemenIkon.innerText = kartu.ikon;
+
+      if (tampilJawaban) {
+        elemenKartu.style.background = kartu.warna;
+        elemenLabel.innerText = "JAWABAN";
+        elemenLabel.style.background = "#10b981";
+        elemenLabel.style.color = "white";
+        elemenTeks.innerText = kartu.jawab;
+      } else {
+        elemenKartu.style.background = "#ffffff";
+        elemenLabel.innerText = "PERTANYAAN (Ketuk untuk balik)";
+        elemenLabel.style.background = "#e2e8f0";
+        elemenLabel.style.color = "#334155";
+        elemenTeks.innerText = kartu.tanya;
+      }
+    }
+
+    function balikKartu() {
+      tampilJawaban = !tampilJawaban;
+      perbaruiKartu();
+    }
+
+    function kartuBerikutnya() {
+      indeks = (indeks + 1) % daftarKartu.length;
+      tampilJawaban = false;
+      perbaruiKartu();
+    }
+
+    function kartuSebelumnya() {
+      indeks = (indeks - 1 + daftarKartu.length) % daftarKartu.length;
+      tampilJawaban = false;
+      perbaruiKartu();
+    }
+
+    // Muat kartu pertama saat awal dibuka
+    perbaruiKartu();
+  </script>
+</body>
+</html>
